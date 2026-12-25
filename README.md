@@ -1,25 +1,25 @@
 # Iris Flower Classifier Web App
 
-A small Gradio web app that predicts the species of an Iris flower from four measurements.
+A small Streamlit web app that predicts the species of an Iris flower from four measurements.
 
 ## Run it
 Needs Python 3.10 to 3.13.
 
 ```bash
 pip install -r requirements.txt
-python app.py
+streamlit run app.py
 ```
 
-Then open http://127.0.0.1:7860 in your browser.
+Then open http://localhost:8501 in your browser.
 
 To retrain the model and see the metrics again: `python train.py`
 
 ## Screenshots
 ### Valid input
-![Valid input](screenshots/valid)
+![Valid input](screenshots/valid.png)
 
 ### Invalid input
-![Invalid input](screenshots/invalid)
+![Invalid input](screenshots/invalid.png)
 
 ## Model card
 

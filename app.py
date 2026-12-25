@@ -1,10 +1,10 @@
-"""Gradio web app: enter four flower measurements, get the predicted Iris species."""
+"""Streamlit web app: enter four flower measurements, get the predicted Iris species."""
 import math
 from pathlib import Path
 
-import gradio as gr
 import joblib
 import numpy as np
+import streamlit as st
 
 saved = joblib.load(Path(__file__).parent / "model.joblib")
 model = saved["model"]
@@ -48,20 +48,20 @@ def predict(sepal_length, sepal_width, petal_length, petal_width):
     return result
 
 
-demo = gr.Interface(
-    fn=predict,
-    inputs=[
-        gr.Textbox(label="Sepal length (cm)", placeholder="e.g. 5.1"),
-        gr.Textbox(label="Sepal width (cm)", placeholder="e.g. 3.5"),
-        gr.Textbox(label="Petal length (cm)", placeholder="e.g. 1.4"),
-        gr.Textbox(label="Petal width (cm)", placeholder="e.g. 0.2"),
-    ],
-    outputs=gr.Textbox(label="Result"),
-    title="Iris Flower Classifier",
-    description="Enter four measurements in centimetres. A learning demo only.",
-    examples=[["5.1", "3.5", "1.4", "0.2"], ["6.0", "2.9", "4.5", "1.5"], ["6.9", "3.1", "5.8", "2.2"]],
-    cache_examples=False,
-)
+st.title("Iris Flower Classifier")
+st.write("Enter four measurements in centimetres. A learning demo only.")
 
-if __name__ == "__main__":
-    demo.launch()
+inputs = [
+    st.text_input(f"{name} (cm)", placeholder=f"e.g. {example}")
+    for name, example in zip(NAMES, ["5.1", "3.5", "1.4", "0.2"])
+]
+
+if st.button("Submit"):
+    result = predict(*inputs)
+    if result.startswith("⚠️"):
+        st.error(result)
+    else:
+        prediction, _, warning = result.partition("\n\n")
+        st.success(prediction.replace("\n", "  \n"))
+        if warning:
+            st.warning(warning)
