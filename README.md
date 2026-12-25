@@ -16,10 +16,10 @@ To retrain the model and see the metrics again: `python train.py`
 
 ## Screenshots
 ### Valid input
-![Valid input](screenshots/valid.png)
+![Valid input](screenshots/valid)
 
 ### Invalid input
-![Invalid input](screenshots/invalid.png)
+![Invalid input](screenshots/invalid)
 
 ## Model card
 
